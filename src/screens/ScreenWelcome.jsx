@@ -70,11 +70,7 @@ export default function ScreenWelcome() {
         </li>
       </ul>
 
-      <p className="mt-10 text-center">
-        <button onClick={() => chooseRole('admin')} className="text-xs font-semibold text-slate-500 hover:text-slate-800 underline underline-offset-2 min-h-[44px] px-3">
-          Accès administrateur
-        </button>
-      </p>
+      
     </div>
   );
 }

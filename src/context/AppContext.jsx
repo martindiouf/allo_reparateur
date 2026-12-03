@@ -24,6 +24,8 @@ function saveUi(data) {
   }
 }
 
+const ADMIN_HASH = 'espace-gestion';
+
 function screenFromHash() {
   const id = window.location.hash.replace(/^#\/?/, '');
   return VALID_SCREENS.includes(id) ? id : null;
@@ -273,6 +275,20 @@ export function AppProvider({ children }) {
     setActiveScreen('welcome');
   };
 
+    // Lien privé de l'administration : aucun bouton public n'y mène.
+  useEffect(() => {
+    const check = () => {
+      if (window.location.hash.replace(/^#\/?/, '') === ADMIN_HASH) {
+        setCurrentRole('admin');
+        setActiveScreen('admin1');
+      }
+    };
+    check();
+    window.addEventListener('popstate', check);
+    return () => window.removeEventListener('popstate', check);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  
   // --- Authentification ------------------------------------------------------
   const signUp = async (phone, password) => {
     setBusy(true);
