@@ -4,7 +4,7 @@ export const TRADES = [
     id: 'electricien',
     name: 'Électricité',
     wolof: 'Kurã',
-    icon: 'Zap',
+    icon: 'bolt',
     color: 'bg-amber-500',
     lightColor: 'bg-amber-50 text-amber-700 border-amber-200',
     description: 'Court-circuit, disjoncteur, prises, tableau électrique'
@@ -13,7 +13,7 @@ export const TRADES = [
     id: 'plombier',
     name: 'Plomberie',
     wolof: 'Tiyoo',
-    icon: 'Droplets',
+    icon: 'tap',
     color: 'bg-blue-500',
     lightColor: 'bg-blue-50 text-blue-700 border-blue-200',
     description: 'Fuite d\'eau, robinetterie, chauffe-eau, tuyaux bouchés'
@@ -22,7 +22,7 @@ export const TRADES = [
     id: 'macon',
     name: 'Maçonnerie',
     wolof: 'Māson',
-    icon: 'Hammer',
+    icon: 'brick',
     color: 'bg-stone-600',
     lightColor: 'bg-stone-50 text-stone-700 border-stone-200',
     description: 'Fissures, carrelage, crépissage, réparations de murs'
@@ -31,7 +31,7 @@ export const TRADES = [
     id: 'menuisier',
     name: 'Menuiserie',
     wolof: 'Tabala / Bóoy',
-    icon: 'SquareDashedBottomCode',
+    icon: 'door',
     color: 'bg-amber-700',
     lightColor: 'bg-amber-50 text-amber-900 border-amber-200',
     description: 'Portes bloquées, serrures, fenêtres, placards, bois et alu'
@@ -40,7 +40,7 @@ export const TRADES = [
     id: 'peintre',
     name: 'Peinture',
     wolof: 'Pentir',
-    icon: 'Paintbrush',
+    icon: 'roller',
     color: 'bg-emerald-600',
     lightColor: 'bg-emerald-50 text-emerald-700 border-emerald-200',
     description: 'Retouches humidité, peinture intérieure/extérieure, vernis'
@@ -49,7 +49,7 @@ export const TRADES = [
     id: 'climaticien',
     name: 'Climatisation',
     wolof: 'Klima',
-    icon: 'Wind',
+    icon: 'ac',
     color: 'bg-cyan-600',
     lightColor: 'bg-cyan-50 text-cyan-700 border-cyan-200',
     description: 'Recharge gaz, clim qui coule, split en panne, entretien'

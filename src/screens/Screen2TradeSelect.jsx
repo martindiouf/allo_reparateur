@@ -1,11 +1,5 @@
 import React, { useState } from 'react';
 import { 
-  Zap, 
-  Droplets, 
-  Hammer, 
-  SquareDashedBottomCode, 
-  Paintbrush, 
-  Wind, 
   ChevronRight, 
   Search,
   Sparkles,
@@ -14,23 +8,11 @@ import {
 import { useApp } from '../context/AppContext';
 import { TRADES } from '../data/referentiel';
 import AudioVoiceGuide from '../components/AudioVoiceGuide';
+import TradeIcon from '../components/TradeIcon';
 
 export default function Screen2TradeSelect() {
   const { handleSelectTrade, repairmen } = useApp();
   const [searchTerm, setSearchTerm] = useState('');
-
-  // Mapping des icônes Lucide
-  const getTradeIcon = (iconName) => {
-    switch (iconName) {
-      case 'Zap': return <Zap className="w-6 h-6" />;
-      case 'Droplets': return <Droplets className="w-6 h-6" />;
-      case 'Hammer': return <Hammer className="w-6 h-6" />;
-      case 'SquareDashedBottomCode': return <SquareDashedBottomCode className="w-6 h-6" />;
-      case 'Paintbrush': return <Paintbrush className="w-6 h-6" />;
-      case 'Wind': return <Wind className="w-6 h-6" />;
-      default: return <Hammer className="w-6 h-6" />;
-    }
-  };
 
   // Compter le nombre de réparateurs disponibles par métier
   const getAvailableCount = (tradeId) => {
@@ -88,7 +70,7 @@ export default function Screen2TradeSelect() {
               >
                 <div className="flex items-center justify-between mb-2">
                   <div className={`w-12 h-12 rounded-xl ${trade.color} text-white flex items-center justify-center shadow-sm`}>
-                    {getTradeIcon(trade.icon)}
+                    <TradeIcon name={trade.icon} className="w-8 h-8" />
                   </div>
                   <ChevronRight className="w-4 h-4 text-slate-300 group-hover:text-orange-500 transition-colors" />
                 </div>
