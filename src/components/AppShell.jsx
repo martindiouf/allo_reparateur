@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowLeft, Home, ClipboardList, User, Wrench, CheckCircle, AlertCircle, MapPin, ShieldCheck, Repeat, LogOut, LayoutDashboard, Settings } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import entryBg from '../assets/entry-bg.jpg';
 
 // Écran précédent logique pour le bouton « retour » de l'en-tête
 const BACK_TARGET = {
@@ -9,7 +10,7 @@ const BACK_TARGET = {
   screen4: 'screen3'
 };
 
-export default function AppShell({ children }) {
+export default function AppShell({ children, showEntryBg = false }) {
   const {
     activeScreen,
     setActiveScreen,
@@ -182,14 +183,29 @@ export default function AppShell({ children }) {
       </div>
 
       {/* Contenu */}
-      <main
-        id="contenu"
-        className={`flex-1 w-full max-w-6xl mx-auto px-4 md:px-6 py-5 md:py-8 ${
-          isWelcome ? '' : 'pb-28 md:pb-10'
-        }`}
-      >
-        {children}
-      </main>
+      <div className="relative flex-1 flex flex-col">
+        {showEntryBg && (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 overflow-hidden select-none"
+          >
+            <img
+              src={entryBg}
+              alt=""
+              className="w-full h-full object-cover object-center opacity-35 md:opacity-45 mix-blend-multiply"
+            />
+            <div className="absolute inset-0 bg-gradient-to-b from-slate-50/70 via-slate-50/35 to-slate-50/80" />
+          </div>
+        )}
+        <main
+          id="contenu"
+          className={`relative z-10 flex-1 w-full max-w-6xl mx-auto px-4 md:px-6 py-5 md:py-8 ${
+            isWelcome ? '' : 'pb-28 md:pb-10'
+          }`}
+        >
+          {children}
+        </main>
+      </div>
 
       {/* Pied de page (ordinateur) */}
       <footer className="hidden md:block border-t border-slate-200 bg-white">

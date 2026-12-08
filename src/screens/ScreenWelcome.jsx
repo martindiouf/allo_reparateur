@@ -22,7 +22,7 @@ export default function ScreenWelcome() {
       <div className="grid gap-4 md:grid-cols-2">
         <button
           onClick={() => chooseRole('client')}
-          className="group text-left bg-white border-2 border-slate-200 hover:border-orange-500 rounded-3xl p-6 md:p-8 shadow-sm hover:shadow-lg transition active:scale-[0.99]"
+          className="group text-left bg-white/95 backdrop-blur-sm border-2 border-slate-200 hover:border-orange-500 rounded-3xl p-6 md:p-8 shadow-sm hover:shadow-lg transition active:scale-[0.99]"
         >
           <span className="w-14 h-14 rounded-2xl bg-orange-100 text-orange-600 flex items-center justify-center mb-4">
             <Search className="w-7 h-7" />
@@ -39,7 +39,7 @@ export default function ScreenWelcome() {
 
         <button
           onClick={() => chooseRole('repairman')}
-          className="group text-left bg-white border-2 border-slate-200 hover:border-emerald-500 rounded-3xl p-6 md:p-8 shadow-sm hover:shadow-lg transition active:scale-[0.99]"
+          className="group text-left bg-white/95 backdrop-blur-sm border-2 border-slate-200 hover:border-emerald-500 rounded-3xl p-6 md:p-8 shadow-sm hover:shadow-lg transition active:scale-[0.99]"
         >
           <span className="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center mb-4">
             <HardHat className="w-7 h-7" />

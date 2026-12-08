@@ -105,7 +105,7 @@ export default function Screen2TradeSelect() {
           </div>
           <div>
             <p className="text-xs font-bold text-slate-800">
-              Forfait Déplacement & Diagnostic : 1000 FCFA
+              Forfait Déplacement & Diagnostic : 1000j FCFA
             </p>
             <p className="text-xs text-slate-500">
               Transparence garantie : tarif convenu avant intervention, paiement cash sur place.

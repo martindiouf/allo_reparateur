@@ -46,7 +46,7 @@ export default function ScreenAuth() {
         </p>
       </div>
 
-      {!isAdminRole && <div className="grid grid-cols-2 gap-1.5 p-1 bg-slate-200/70 rounded-xl mb-4 text-sm font-bold" role="tablist">
+      {!isAdminRole && <div className="grid grid-cols-2 gap-1.5 p-1 bg-slate-200/80 backdrop-blur-sm rounded-xl mb-4 text-sm font-bold" role="tablist">
         {[['signup', 'Nouveau compte'], ['login', 'J\'ai déjà un compte']].map(([id, label]) => (
           <button
             key={id}
@@ -67,7 +67,7 @@ export default function ScreenAuth() {
         </div>
       )}
 
-      <form onSubmit={handleSubmit} className="space-y-4 bg-white border border-slate-200 rounded-2xl p-5 md:p-6 shadow-sm">
+      <form onSubmit={handleSubmit} className="space-y-4 bg-white/95 backdrop-blur-sm border border-slate-200 rounded-2xl p-5 md:p-6 shadow-md">
         <div>
           <label htmlFor="a-phone" className="block text-sm font-bold text-slate-700 mb-1.5">Téléphone (WhatsApp)</label>
           <div className="relative flex items-center">

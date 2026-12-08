@@ -79,8 +79,10 @@ function AppContent() {
     Screen = myRepairmanProfile ? REPAIRMAN_SCREENS[activeScreen] || Screen7RepairmanDashboard : Screen6RepairmanRegister;
   }
 
+  const showEntryBg = isConfigured && !authLoading && !(session && !dataLoaded) && (!currentRole || !session);
+
   return (
-    <AppShell>
+    <AppShell showEntryBg={showEntryBg}>
       <Screen />
     </AppShell>
   );
