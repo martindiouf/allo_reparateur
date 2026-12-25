@@ -1,7 +1,11 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { ArrowLeft, Home, ClipboardList, User, Wrench, CheckCircle, AlertCircle, MapPin, ShieldCheck, Repeat, LogOut, LayoutDashboard, Settings } from 'lucide-react';
 import { useApp } from '../context/AppContext';
-import entryBg from '../assets/entry-bg.jpg';
+import heroPlumber from '../assets/hero-plumber.jpg';
+import heroElectrician from '../assets/hero-electrician.jpg';
+import heroHvac from '../assets/hero-hvac.jpg';
+
+const ENTRY_PHOTOS = [heroElectrician, heroHvac, heroPlumber];
 
 // Écran précédent logique pour le bouton « retour » de l'en-tête
 const BACK_TARGET = {
@@ -63,6 +67,16 @@ export default function AppShell({ children, showEntryBg = false }) {
 
   const backTarget = BACK_TARGET[activeScreen];
   const isRepairman = currentRole === 'repairman';
+  const [photoIndex, setPhotoIndex] = useState(0);
+
+  useEffect(() => {
+    if (!showEntryBg) return;
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    const id = setInterval(() => {
+      setPhotoIndex((i) => (i + 1) % ENTRY_PHOTOS.length);
+    }, 6000);
+    return () => clearInterval(id);
+  }, [showEntryBg]);
 
   return (
     <div className="min-h-[100dvh] flex flex-col bg-slate-50 text-slate-900">
@@ -187,14 +201,19 @@ export default function AppShell({ children, showEntryBg = false }) {
         {showEntryBg && (
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 overflow-hidden select-none"
+            className="pointer-events-none absolute inset-0 overflow-hidden select-none bg-slate-900"
           >
-            <img
-              src={entryBg}
-              alt=""
-              className="w-full h-full object-cover object-center opacity-35 md:opacity-45 mix-blend-multiply"
-            />
-            <div className="absolute inset-0 bg-gradient-to-b from-slate-50/70 via-slate-50/35 to-slate-50/80" />
+            {ENTRY_PHOTOS.map((src, i) => (
+              <img
+                key={src}
+                src={src}
+                alt=""
+                className={`absolute inset-0 w-full h-full object-cover object-[center_20%] transition-opacity duration-1000 ease-in-out ${
+                  i === photoIndex ? 'opacity-100' : 'opacity-0'
+                }`}
+              />
+            ))}
+            <div className="absolute inset-0 bg-gradient-to-b from-slate-950/60 via-slate-900/45 to-slate-950/65" />
           </div>
         )}
         <main

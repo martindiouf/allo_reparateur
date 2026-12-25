@@ -34,19 +34,19 @@ export default function ScreenAuth() {
 
   return (
     <div className="max-w-md mx-auto">
-      <div className="text-center mb-5">
-        <div className={`w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-3 ${isAdminRole ? 'bg-indigo-100 text-indigo-700' : isRepairman ? 'bg-emerald-100 text-emerald-700' : 'bg-orange-100 text-orange-600'}`}>
-          <ShieldCheck className="w-7 h-7" />
+      <div className="text-center mb-4">
+        <div className={`w-12 h-12 rounded-2xl flex items-center justify-center mx-auto mb-2.5 shadow-lg ring-4 ring-white/25 ${isAdminRole ? 'bg-indigo-100 text-indigo-700' : isRepairman ? 'bg-emerald-100 text-emerald-700' : 'bg-orange-100 text-orange-600'}`}>
+          <ShieldCheck className="w-6 h-6" />
         </div>
-        <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight">
+        <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight text-white drop-shadow-sm">
           {mode === 'signup' ? 'Créer mon compte' : 'Me connecter'}
         </h1>
-        <p className="text-slate-600 mt-1">
+        <p className="text-slate-100 mt-1 font-medium drop-shadow-sm">
           {isAdminRole ? 'Espace administrateur' : isRepairman ? 'Espace artisan' : 'Espace client'} — votre numéro de téléphone sert d'identifiant.
         </p>
       </div>
 
-      {!isAdminRole && <div className="grid grid-cols-2 gap-1.5 p-1 bg-slate-200/80 backdrop-blur-sm rounded-xl mb-4 text-sm font-bold" role="tablist">
+      {!isAdminRole && <div className="grid grid-cols-2 gap-1.5 p-1 bg-white/90 backdrop-blur-md shadow-md rounded-xl mb-4 text-sm font-bold" role="tablist">
         {[['signup', 'Nouveau compte'], ['login', 'J\'ai déjà un compte']].map(([id, label]) => (
           <button
             key={id}
@@ -67,7 +67,7 @@ export default function ScreenAuth() {
         </div>
       )}
 
-      <form onSubmit={handleSubmit} className="space-y-4 bg-white/95 backdrop-blur-sm border border-slate-200 rounded-2xl p-5 md:p-6 shadow-md">
+      <form onSubmit={handleSubmit} className="space-y-4 bg-white/95 backdrop-blur-md border border-white/80 rounded-2xl p-5 md:p-6 shadow-2xl">
         <div>
           <label htmlFor="a-phone" className="block text-sm font-bold text-slate-700 mb-1.5">Téléphone (WhatsApp)</label>
           <div className="relative flex items-center">
@@ -108,7 +108,7 @@ export default function ScreenAuth() {
       </form>
 
       <p className="text-center mt-4">
-        <button onClick={resetRole} className="text-sm font-semibold text-slate-600 hover:text-slate-900">← Retour</button>
+        <button onClick={resetRole} className="inline-flex items-center gap-1.5 text-sm font-semibold text-white bg-slate-900/50 hover:bg-slate-900/70 backdrop-blur-md border border-white/20 px-4 py-2 rounded-full transition">← Retour</button>
       </p>
     </div>
   );
